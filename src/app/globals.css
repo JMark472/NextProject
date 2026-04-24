@@ -1,49 +1,196 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
+html, body {
   height: 100%;
 }
 
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  background-color: #000;
+  color: #fff;
 }
 
-body {
-  min-height: 100%;
+
+.container {
   display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh; /* better for mobile */
+  padding: 16px;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px;
+  position: relative;
 }
 
-a {
-  color: inherit;
+
+@media (max-width: 480px) {
+  .login-box {
+    max-width: 100%;
+    padding: 24px 16px;
+  }
+}
+
+
+.close-btn {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.logo {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+}
+
+.social-btn {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.social-btn img {
+  width: 18px;
+}
+
+.google,
+.apple {
+  background: #fff;
+  color: #000;
+}
+
+
+.divider {
+  text-align: center;
+  margin: 18px 0;
+  position: relative;
+}
+
+.divider span {
+  background: #000;
+  padding: 0 12px;
+  color: #777;
+  font-size: 14px;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #2f3336;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+}
+
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid #2f3336;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  color: #fff;
+  font-size: 16px; /* prevents zoom on iOS */
+}
+
+input:focus {
+  outline: none;
+  border-color: #1d9bf0;
+}
+
+
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  color: #000;
+  border-radius: 999px;
+  border: none;
+  font-weight: bold;
+  margin-bottom: 14px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.outline-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid #536471;
+  color: #fff;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+
+.signup {
+  text-align: center;
+  font-size: 14px;
+  color: #71767b;
+}
+
+.signup a {
+  color: #1d9bf0;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 28px;
   }
+
+  .social-btn,
+  .primary-btn,
+  .outline-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .app-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 }
